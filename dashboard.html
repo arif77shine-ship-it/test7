@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard - Laporan Keuangan SMK SYADAM 2025-2026</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background video -->
+  <video autoplay muted loop id="bgVideo">
+    <source src="asset/211152_small.mp4" type="video/mp4">
+    Browser anda tidak mendukung video background.
+  </video>
+  <div class="overlay"></div>
+
+  <div class="top-controls">
+    <div class="header">
+      <img id="logoImg" class="logo" src="asset/logo smk.png" alt="Logo Sekolah" />
+      <h1>Laporan Keuangan Siswa SMK SYADAM 2025-2026</h1>
+    </div>
+
+    <div class="buttons-right">
+      <input type="file" id="logoUpload" accept="image/*" style="display:none" />
+      <input type="file" id="videoUpload" accept="video/*" style="display:none" />
+      <button class="btn" onclick="document.getElementById('logoUpload').click()">Ganti Logo</button>
+      <button class="btn videoBtn" onclick="document.getElementById('videoUpload').click()">Ganti Video</button>
+
+      <button class="btn passwordBtn" onclick="showGantiPassword()">Ganti Password</button>
+      <button class="btn logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="card">
+      <h2>Tambah Pembayaran</h2>
+      <form id="formPembayaran" class="form-grid">
+        <input type="text" id="nama" placeholder="Nama Siswa" required />
+        <input type="text" id="kelas" placeholder="Kelas (contoh: XI-A)" required />
+        <input type="text" id="jurusan" placeholder="Jurusan" required />
+        <input type="text" id="jenis" placeholder="Jenis Pembayaran (SPP, Uang Gedung, dll)" required />
+        <input type="number" id="jumlah" placeholder="Jumlah (Rp)" required />
+        <input type="date" id="tanggal" required />
+        <div class="full-row">
+          <button type="submit" class="btn">Tambah Data</button>
+          <button type="button" class="btn" onclick="resetAllData()" title="Hapus semua data (reset)">Reset Semua</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Filter & Aksi</h2>
+      <div class="filter-row">
+        <label>Bulan:</label>
+        <input type="month" id="bulan" onchange="filterData()" />
+        <label>Jurusan:</label>
+        <input type="text" id="filterJurusan" placeholder="Semua atau ketik jurusan" oninput="filterData()" />
+        <button class="btn" onclick="cetakLaporan()">Cetak</button>
+        <button class="btn" onclick="exportExcel()">Ekspor ke Excel</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Daftar Pembayaran</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Kelas</th>
+              <th>Jurusan</th>
+              <th>Jenis</th>
+              <th>Jumlah (Rp)</th>
+              <th>Tanggal</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelBody"></tbody>
+        </table>
+      </div>
+      <div class="total">
+        <strong>Total Pemasukan: </strong><span id="totalPemasukan">Rp 0</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Ganti Password -->
+  <div id="modalPassword" class="modal">
+    <div class="modal-content">
+      <h3>Ganti Password Admin</h3>
+      <input type="password" id="oldPass" placeholder="Password Lama" />
+      <input type="password" id="newPass" placeholder="Password Baru" />
+      <div class="modal-actions">
+        <button class="btn" onclick="gantiPassword()">Simpan</button>
+        <button class="btn" onclick="closeModal()">Batal</button>
+      </div>
+      <p id="msgPass" class="error"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
